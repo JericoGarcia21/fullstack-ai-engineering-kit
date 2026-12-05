@@ -41,7 +41,12 @@ fullstack-ai-engineering-kit/
 ├── package.json
 ├── README.md
 ├── references/
+│   ├── adaptive-effort-guide.md
+│   ├── adaptive-effort.md
 │   ├── deployment-targets.md
+│   ├── presets/
+│   │   ├── lazy-genius-guide.md
+│   │   └── lazy-genius.md
 │   ├── skill-sources.md
 │   ├── sources.md
 │   └── workflow.md
@@ -58,14 +63,6 @@ fullstack-ai-engineering-kit/
 │   ├── workspace.mjs
 │   └── workspace.test.mjs
 ├── skills/
-│   ├── accessibility-review/
-│   │   ├── references/
-│   │   │   └── guide.md
-│   │   └── SKILL.md
-│   ├── adaptive-effort/
-│   │   ├── references/
-│   │   │   └── guide.md
-│   │   └── SKILL.md
 │   ├── ai-engineering/
 │   │   ├── references/
 │   │   │   ├── agents.md
@@ -74,15 +71,7 @@ fullstack-ai-engineering-kit/
 │   │   │   ├── retrieval.md
 │   │   │   └── training.md
 │   │   └── SKILL.md
-│   ├── backend-data-engineering/
-│   │   ├── references/
-│   │   │   └── guide.md
-│   │   └── SKILL.md
 │   ├── cinematic-product-video/
-│   │   ├── references/
-│   │   │   └── guide.md
-│   │   └── SKILL.md
-│   ├── code-audit/
 │   │   ├── references/
 │   │   │   └── guide.md
 │   │   └── SKILL.md
@@ -94,42 +83,52 @@ fullstack-ai-engineering-kit/
 │   │   ├── references/
 │   │   │   └── guide.md
 │   │   └── SKILL.md
-│   ├── frontend-development/
-│   │   ├── references/
-│   │   │   ├── engineering-guide.md
-│   │   │   ├── guide.md
-│   │   │   └── visual-direction.md
-│   │   └── SKILL.md
 │   ├── fullstack-development/
 │   │   ├── references/
+│   │   │   ├── backend/
+│   │   │   │   ├── references/
+│   │   │   │   │   └── guide.md
+│   │   │   │   └── workflow.md
+│   │   │   ├── frontend/
+│   │   │   │   ├── references/
+│   │   │   │   │   ├── engineering-guide.md
+│   │   │   │   │   ├── guide.md
+│   │   │   │   │   └── visual-direction.md
+│   │   │   │   └── workflow.md
 │   │   │   └── guide.md
 │   │   └── SKILL.md
-│   ├── lazy-genius/
-│   │   ├── agents/
-│   │   │   └── openai.yaml
+│   ├── product-planning/
 │   │   ├── references/
-│   │   │   └── guide.md
+│   │   │   ├── architecture-guide.md
+│   │   │   ├── architecture-workflow.md
+│   │   │   ├── guide.md
+│   │   │   ├── requirements-guide.md
+│   │   │   └── requirements-workflow.md
 │   │   └── SKILL.md
-│   ├── product-definition/
+│   ├── quality-assurance/
 │   │   ├── references/
-│   │   │   └── guide.md
-│   │   └── SKILL.md
-│   ├── qa-testing/
-│   │   ├── references/
-│   │   │   └── guide.md
+│   │   │   ├── accessibility/
+│   │   │   │   ├── references/
+│   │   │   │   │   └── guide.md
+│   │   │   │   └── workflow.md
+│   │   │   ├── audit/
+│   │   │   │   ├── references/
+│   │   │   │   │   └── guide.md
+│   │   │   │   └── workflow.md
+│   │   │   ├── guide.md
+│   │   │   └── testing/
+│   │   │       ├── references/
+│   │   │       │   └── guide.md
+│   │   │       └── workflow.md
 │   │   └── SKILL.md
 │   ├── release-operations/
 │   │   ├── references/
 │   │   │   └── guide.md
 │   │   └── SKILL.md
-│   ├── security-engineering/
-│   │   ├── references/
-│   │   │   ├── guide.md
-│   │   │   └── http-security-headers.md
-│   │   └── SKILL.md
-│   └── system-architecture/
+│   └── security-engineering/
 │       ├── references/
-│       │   └── guide.md
+│       │   ├── guide.md
+│       │   └── http-security-headers.md
 │       └── SKILL.md
 └── templates/
     ├── acceptance-criteria.md

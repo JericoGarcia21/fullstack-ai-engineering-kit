@@ -18,7 +18,7 @@ for(const [agent,entry] of [['codex','AGENTS.md'],['claude','CLAUDE.md'],['openc
   initializeWorkspace({agent,target:root});
   const text=fs.readFileSync(path.join(root,entry),'utf8');if(agent!=='cursor')assert.ok(text.startsWith(original));
   assert.ok(text.includes('.engineering-kit/references/workflow.md'));
-  const adaptive='.engineering-kit/skills/adaptive-effort/SKILL.md';
+  const adaptive='.engineering-kit/references/adaptive-effort.md';
   assert.ok(text.includes(adaptive));
   assert.ok(fs.existsSync(path.join(root,adaptive)));
   assert.ok(fs.existsSync(path.join(root,'.engineering-kit','templates','project-initialization.md')));
@@ -28,7 +28,7 @@ for(const [agent,entry] of [['codex','AGENTS.md'],['claude','CLAUDE.md'],['openc
   assert.throws(()=>initializeWorkspace({agent,target:root}),/already exists/);
 }));
 test('portable copies reference bundle without inventing native integration',()=>temporary(root=>{
-  initializeWorkspace({agent:'portable',target:root});assert.deepEqual(fs.readdirSync(root),['.engineering-kit']);assert.ok(fs.existsSync(path.join(root,'.engineering-kit','skills','product-definition','SKILL.md')));
+  initializeWorkspace({agent:'portable',target:root});assert.deepEqual(fs.readdirSync(root),['.engineering-kit']);assert.ok(fs.existsSync(path.join(root,'.engineering-kit','skills','product-planning','SKILL.md')));
 }));
 test('skill conflicts are rejected before bundle or instructions are written',()=>temporary(root=>{
   const conflict=path.join(root,'.agents','skills','release-operations');fs.mkdirSync(conflict,{recursive:true});
@@ -60,10 +60,10 @@ test('Codex repairs a preserved portable bundle using complete linked skill fold
   initializeWorkspace({agent:'portable',target:root});
   const original='# Project rules\nKeep existing behavior.\n';
   fs.writeFileSync(path.join(root,'AGENTS.md'),original);
-  const manifest=path.join(root,'.engineering-kit','skills','frontend-development','SKILL.md');
+  const manifest=path.join(root,'.engineering-kit','skills','fullstack-development','SKILL.md');
   const before=fs.readFileSync(manifest,'utf8');
   initializeWorkspace({agent:'codex',target:root});
-  const linked=path.join(root,'.agents','skills','frontend-development');
+  const linked=path.join(root,'.agents','skills','fullstack-development');
   assert.ok(fs.lstatSync(linked).isSymbolicLink());
   assert.equal(fs.realpathSync(linked),fs.realpathSync(path.dirname(manifest)));
   assert.equal(fs.readFileSync(path.join(linked,'SKILL.md'),'utf8'),before);

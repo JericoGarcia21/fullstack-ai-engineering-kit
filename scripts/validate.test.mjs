@@ -3,9 +3,23 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {metadata,localLinkErrors,validate,anchors} from './validate.mjs';
+import {metadata,localLinkErrors,validate,anchors,requiredSkills,filesIn} from './validate.mjs';
+import {fileURLToPath} from 'node:url';
 const good='---\nname: qa-testing\ndescription: "Run risk-based QA: include boundaries."\nlicense: MIT\n---\n\n# QA\nDo the work.';
 test('valid portable metadata and meaningful body',()=>assert.deepEqual(metadata(good).errors,[]));
+test('canonical catalog exposes exactly nine skills with self-contained mode references',()=>{
+  const root=fileURLToPath(new URL('..',import.meta.url));
+  const manifests=filesIn(path.join(root,'skills')).filter(file=>path.basename(file)==='SKILL.md');
+  assert.equal(requiredSkills.length,9);
+  assert.deepEqual(manifests.map(file=>path.basename(path.dirname(file))).sort(),[...requiredSkills].sort());
+  for(const [skill,refs] of Object.entries({
+    'product-planning':['requirements-workflow.md','requirements-guide.md','architecture-workflow.md','architecture-guide.md'],
+    'fullstack-development':['frontend/workflow.md','frontend/references/guide.md','frontend/references/engineering-guide.md','frontend/references/visual-direction.md','backend/workflow.md','backend/references/guide.md'],
+    'quality-assurance':['audit/workflow.md','audit/references/guide.md','testing/workflow.md','testing/references/guide.md','accessibility/workflow.md','accessibility/references/guide.md'],
+  }))for(const ref of refs)assert.ok(fs.existsSync(path.join(root,'skills',skill,'references',ref)),`${skill}: ${ref}`);
+  assert.ok(fs.existsSync(path.join(root,'references','adaptive-effort.md')));
+  assert.ok(fs.existsSync(path.join(root,'references','presets','lazy-genius.md')));
+});
 test('reject malformed, missing, duplicate and unsupported metadata',()=>{
   for(const input of [good.replace('name: qa-testing','name: Bad_Name'),good.replace('description: "Run risk-based QA: include boundaries."','description: ""'),good.replace('license: MIT','name: qa-testing'),good.replace('license: MIT','unknown: value'),good.replace('---\nname','name'),good.replace('description: "Run risk-based QA: include boundaries."','description: [broken')])assert.ok(metadata(input).errors.length);
 });
@@ -24,5 +38,5 @@ test('relative, reference, fragment and code links resolve correctly',()=>{
 test('heading slugs retain inline code names',()=>assert.ok(anchors('# Use `config` now').has('use-config-now')));
 test('empty repository detects missing skills and docs',()=>{
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'kit-empty-'));
-  try {const r=validate(root);assert.ok(r.errors.some(e=>e==='missing skill product-definition'));assert.ok(r.errors.some(e=>e==='missing required document README.md'));}finally{fs.rmSync(root,{recursive:true,force:true});}
+  try {const r=validate(root);assert.ok(r.errors.some(e=>e==='missing skill product-planning'));assert.ok(r.errors.some(e=>e==='missing required document README.md'));}finally{fs.rmSync(root,{recursive:true,force:true});}
 });

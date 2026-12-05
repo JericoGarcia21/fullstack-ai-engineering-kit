@@ -3,7 +3,7 @@
 Copy the following into your coding assistant; attach the toolkit or make it accessible. Replace the context fields you know and let discovery resolve material gaps.
 
 ```text
-Use fullstack-ai-engineering-kit and the product-definition skill to plan this project before implementing it.
+Use fullstack-ai-engineering-kit and the product-planning skill to plan this project before implementing it.
 Product/problem: [describe the actual problem and current workaround]
 Users and primary workflow: [who does what]
 Existing repository or stack: [existing system or new project]
@@ -21,7 +21,7 @@ Separate MVP, optional, future, and excluded scope. Recommend a proportionate st
 with alternatives, data/permission boundaries, failure behavior, hosting limits,
 and feature-based slices. Present a readiness summary with assumptions, blockers,
 security/QA needs, and decisions requiring approval.
-For a user-facing interface, use frontend-development to establish a specific visual
+For a user-facing interface, use fullstack-development in frontend mode to establish a specific visual
 direction grounded in real content and inspected references when available.
 Include a design brief and representative screen in the plan; avoid defaulting
 to a generic landing page or dashboard composition. Label unverified references.

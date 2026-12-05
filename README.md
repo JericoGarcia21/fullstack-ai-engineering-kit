@@ -2,15 +2,15 @@
 
 **An all-in-one engineering toolkit that helps AI coding assistants plan, build, test, review, and prepare software for release.**
 
-Give your coding assistant a reusable workflow instead of explaining your engineering standards in every conversation. The kit provides 17 focused Agent Skills, project templates, review checklists, and an npm-compatible installer.
+Give your coding assistant a reusable workflow instead of explaining your engineering standards in every conversation. The kit provides 9 focused Agent Skills, project templates, review checklists, and an npm-compatible installer.
 
 It runs through your existing coding assistant. Install it in a project folder, describe what you want to build, and ask the assistant to follow the workflow. You still choose the product, approve important decisions, and review the work.
 
 ## Adaptive effort by default
 
-The installed workflow guides agents to keep simple tasks concise and focused, and increase investigation and verification for complex, risky, or uncertain work. It preserves complete deliverables and required checks while avoiding repeated work. See [adaptive-effort](skills/adaptive-effort/SKILL.md).
+The installed workflow guides agents to keep simple tasks concise and focused, and increase investigation and verification for complex, risky, or uncertain work. It preserves complete deliverables and required checks while avoiding repeated work. See [adaptive-effort](references/adaptive-effort.md).
 
-This is portable guidance for agents that read the instructions, not a guaranteed host setting or live usage meter. Tokens, credits, and cost can be reported only when the host exposes them; savings need a comparable baseline. No measured savings are claimed. Existing projects need the updated skill and default instruction block; use the [update workflow](docs/updating.md) and review project instructions, since updates preserve local entry-point text.
+This is portable guidance for agents that read the instructions, not a guaranteed host setting or live usage meter. Tokens, credits, and cost can be reported only when the host exposes them; savings need a comparable baseline. No measured savings are claimed. Existing projects need the updated default instructions and toolkit bundle; use the [update workflow](docs/updating.md) and review project instructions, since updates preserve local entry-point text.
 
 ## What does it help with?
 
@@ -21,7 +21,7 @@ This is portable guidance for agents that read the instructions, not a guarantee
 | During review | Investigate bugs, review security and code quality, run relevant tests, and measure performance changes |
 | Before release | Check actual evidence, production configuration, migrations, backups, recovery, monitoring, and deployment authorization |
 
-Use it for new projects or existing applications. A small bug fix needs a bounded fix and useful verification; a larger application needs more planning. You do not need to invoke all 17 skills for every task.
+Use it for new projects or existing applications. A small bug fix needs a bounded fix and useful verification; a larger application needs more planning. You do not need to invoke all 9 skills for every task.
 
 The toolkit provides guidance and files. Your assistant needs its own access to your code, terminal, test runners, and other development tools. Installing the kit does not automatically test, secure, or deploy your application.
 
@@ -62,7 +62,7 @@ On Windows PowerShell, use `npx.cmd` instead of `npx` if script execution policy
 
 ### 3. Open your coding assistant
 
-Open or reload the assistant in the same project folder. Confirm that it can find the `product-definition` skill and read the installed workflow instructions.
+Open or reload the assistant in the same project folder. Confirm that it can find the `product-planning` skill and read the installed workflow instructions.
 
 For portable mode, provide `.engineering-kit/docs/portable-master-instructions.md` to your assistant. If it cannot read local files, paste the relevant instructions into the conversation.
 
@@ -83,7 +83,7 @@ security and QA needs, and a feature-based implementation plan.
 Present the necessary decisions before starting significant implementation.
 ```
 
-In Codex, you can explicitly mention `$product-definition`. In Claude Code, invoke `/product-definition`. For the other assistants, ask them to load the relevant skill and confirm which file they read.
+In Codex, you can explicitly mention `$product-planning`. In Claude Code, invoke `/product-planning`. For the other assistants, ask them to load the relevant skill and confirm which file they read.
 
 ## How to use it after planning
 
@@ -107,7 +107,7 @@ Preserve unrelated functionality and report actual regression verification.
 ### Review before release
 
 ```text
-Use code-audit, security-engineering, qa-testing, and release-operations in assess mode to
+Use quality-assurance, security-engineering, and release-operations in assess mode to
 assess this candidate release. Report findings and checks with evidence.
 Mark gates PASS, FAIL, or NOT VERIFIED. Explain unresolved risks and recovery.
 Do not deploy or modify live infrastructure.
@@ -119,12 +119,12 @@ Skill names describe the work you want. Request one skill or a few relevant skil
 
 Every mode creates `.engineering-kit/` with a self-contained reference copy of the toolkit, including its skills, templates, checklists, examples, documentation, and MIT license.
 
-Native modes also install 17 skill folders in the assistant's discovery directory and add a workflow entry point. For example, a Codex project receives:
+Native modes also install 9 skill folders in the assistant's discovery directory and add a workflow entry point. For example, a Codex project receives:
 
 ```text
 your-project/
 |-- .engineering-kit/          Reference toolkit and reusable documents
-|-- .agents/skills/            17 Codex-discoverable skill folders
+|-- .agents/skills/            9 Codex-discoverable skill folders
 |-- AGENTS.md                  Existing guidance plus the toolkit workflow block
 `-- ...                        Your application files
 ```
@@ -152,12 +152,11 @@ Update uses the running CLI package; run a reviewed newer CLI first or pass --so
 
 | Area | Skills |
 | --- | --- |
-| Default efficiency | adaptive-effort |
-| Developer persona | lazy-genius (optional) |
-| Planning | product-definition, system-architecture |
-| Interface | frontend-development, accessibility-review |
-| Application and data | backend-data-engineering, fullstack-development |
-| Quality and review | security-engineering, code-audit, qa-testing, diagnostics |
+| Default efficiency | adaptive effort (built into instructions) |
+| Developer persona | Lazy Genius (optional reference preset) |
+| Planning | product-planning (requirements and architecture modes) |
+| Application and data | fullstack-development (frontend, backend/data, vertical-slice modes) |
+| Quality and review | quality-assurance (audit, testing, accessibility), security-engineering, diagnostics |
 | AI systems | ai-engineering |
 | Product video | cinematic-product-video |
 | Delivery | release-operations, documentation |
@@ -216,7 +215,7 @@ The latest recorded local results are maintained in [validation results](docs/va
 
 ## Credits
 
-The [Lazy Genius skill](skills/lazy-genius/SKILL.md) was inspired by [Ponytail's lazy senior developer prompt](https://github.com/DietrichGebert/ponytail/blob/main/.agents/rules/ponytail.md) from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail). Credit to Dietrich Gebert and the Ponytail contributors for the original minimal-code persona and concise disclosure of unchecked work and risks. Lazy Genius expands that inspiration with imaginative problem solving, bounded experiments, and decisions based on total complexity. Source reviewed on 2026-10-19.
+The [Lazy Genius preset](references/presets/lazy-genius.md) was inspired by [Ponytail's lazy senior developer prompt](https://github.com/DietrichGebert/ponytail/blob/main/.agents/rules/ponytail.md) from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail). Credit to Dietrich Gebert and the Ponytail contributors for the original minimal-code persona and concise disclosure of unchecked work and risks. Lazy Genius expands that inspiration with imaginative problem solving, bounded experiments, and decisions based on total complexity. Source reviewed on 2026-10-19.
 
 ## License
 

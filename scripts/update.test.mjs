@@ -68,6 +68,34 @@ test('preserves unchanged local edits and reports them after update',()=>fixture
   assert.ok(installationStatus({target}).changes.some(item=>item.path===local));
 }));
 
+for(const agent of ['codex','claude','cursor','opencode','portable'])test(`${agent}: consolidates retired skills and preserves their local-edit conflicts`,()=>fixture(({old,incoming,target})=>{
+  // Model a tracked pre-consolidation skill without requiring a second validator.
+  const retired=path.join(old,'skills','qa-testing');fs.mkdirSync(path.join(retired,'references'),{recursive:true});
+  fs.writeFileSync(path.join(retired,'SKILL.md'),'---\nname: qa-testing\ndescription: "Legacy QA workflow."\nlicense: MIT\n---\n\n# QA\nTest changed risks.\n');
+  fs.writeFileSync(path.join(retired,'references','guide.md'),'# QA guide\n');
+  initializeWorkspace({agent,target,source:old});
+  // Current init only exposes current entry points; recreate the old native layout.
+  if(agent!=='portable') {
+    const native=path.join(target,destinations[agent],'qa-testing');
+    if(agent==='codex') {
+      fs.symlinkSync(path.join(target,'.engineering-kit','skills','qa-testing'),native,process.platform==='win32'?'junction':'dir');
+      const manifest=readManifest(target);manifest.links[`${destinations[agent]}/qa-testing`]='.engineering-kit/skills/qa-testing';
+      fs.writeFileSync(path.join(target,manifestPath),JSON.stringify(manifest,null,2)+'\n');
+    } else fs.cpSync(retired,native,{recursive:true});
+  }
+  const legacy=agent==='portable'?'.engineering-kit/skills/qa-testing/SKILL.md':`${destinations[agent]}/qa-testing/SKILL.md`;
+  const original=fs.readFileSync(path.join(target,legacy),'utf8');
+  append(target,legacy,'\nLocal QA policy.\n');
+  const before=ownedSnapshot(target);const blocked=updateWorkspace({target,source:incoming});
+  assert.ok(blocked.conflicts.some(item=>item.path.endsWith('qa-testing/SKILL.md')));
+  assert.deepEqual(ownedSnapshot(target),before);
+  fs.writeFileSync(path.join(target,legacy),original);
+  const result=updateWorkspace({target,source:incoming});assert.equal(result.conflicts.length,0);
+  assert.ok(!fs.existsSync(path.join(target,legacy)));
+  const base=agent==='portable'?'.engineering-kit/skills':destinations[agent];
+  assert.ok(fs.existsSync(path.join(target,base,'quality-assurance','references','testing','workflow.md')));
+}));
+
 test('upstream and local conflict blocks every write including manifest',()=>fixture(({old,incoming,target})=>{
   initializeWorkspace({agent:'codex',target,source:old});
   append(target,'.engineering-kit/README.md','\nLocal change.\n');append(incoming,'README.md','\nUpstream change.\n');

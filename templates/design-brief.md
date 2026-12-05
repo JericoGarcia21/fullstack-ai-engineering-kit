@@ -9,7 +9,21 @@ Describe the intended brand character and how it changes composition, typography
 | Reference URL or local asset | Inspected date and screen | Observed principle | Application to this product |
 | --- | --- | --- | --- |
 
-Use relevant inspected references when available; label proposed choices and unavailable sources honestly. Record asset/font sources and licensing where used. See the frontend-development skill's reference research guide for the workflow.
+Use relevant inspected references when available; label proposed choices and unavailable sources honestly. Record asset/font sources and licensing where used. See the fullstack-development skill's frontend reference research guide for the workflow.
+
+## Palette and color roles
+
+Record the user's selected color or existing brand anchor (exact value, fixed constraint or proposed choice), the intended character, and why the palette fits this product. Prefer solid surfaces and restrained accents; justify any gradient or decorative effect rather than adding one by default.
+
+| Semantic token | Exact color | Role / paired background or foreground | Measured contrast / verification status |
+| --- | --- | --- | --- |
+| Canvas / surface | | | |
+| Primary / muted text | | | |
+| Primary action / hover / active | | | |
+| Border / focus | | | |
+| Success / warning / error, where applicable | | | |
+
+Check actual pairings, not swatches alone. Record any contrast-safe functional shade used alongside a fixed brand anchor. Include non-color status cues; document dark-theme values only when that theme is in scope.
 
 ## States and visual verification
 

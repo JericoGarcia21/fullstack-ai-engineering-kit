@@ -126,18 +126,23 @@ Project-level AGENTS.md, CLAUDE.md, Cursor rules, application files, and unrelat
 
 ### Migrating the consolidated skill names
 
-The current catalog replaces eight narrower skills with four merged entry points:
+The current catalog has nine entry points. Specialist workflows remain on-demand references inside their parent skill:
 
 | Previous names | Current name |
 | --- | --- |
-| `project-discovery`, `requirements-engineering` | `product-definition` |
-| `backend-api-engineering`, `database-engineering` | `backend-data-engineering` |
+| `project-discovery`, `requirements-engineering`, `product-definition`, `system-architecture` | `product-planning`: requirements / architecture |
+| `frontend-development`, `backend-api-engineering`, `database-engineering`, `backend-data-engineering`, `fullstack-development` | `fullstack-development`: frontend / backend-data / vertical slice |
+| `code-audit`, `qa-testing`, `accessibility-review` | `quality-assurance`: audit / testing / accessibility |
 | `debugging`, `performance-optimization` | `diagnostics` |
 | `devops-deployment`, `release-readiness` | `release-operations` |
+| `adaptive-effort` | Default instructions; details in `.engineering-kit/references/adaptive-effort.md` |
+| `lazy-genius` | Optional preset at `.engineering-kit/references/presets/lazy-genius.md`; request it by file, not a native skill command |
 
 For a tracked installation, an update removes unchanged retired files and adds the merged skills. A local edit to a retired file conflicts with its upstream removal; preserve the intent and manually incorporate it into the applicable mode of the merged skill before previewing again. The updater deliberately does not rewrite project-level instructions, prompts, or automation, so update explicit invocations there yourself. Templates and checklists keep their task-oriented filenames and remain valid.
 
 Reload the coding agent after an update and verify the skills are available. File-placement tests do not establish discovery inside a running client.
+
+Existing project instruction blocks may still point to `.engineering-kit/skills/adaptive-effort/SKILL.md`. Change that reference to `.engineering-kit/references/adaptive-effort.md` manually; updates deliberately preserve project instructions. Existing installed copies in this toolkit checkout are not canonical and may remain visible until separately reconciled. Do not delete shared skill directories or locally modified skills wholesale.
 
 ## Migrate a previously installed project
 

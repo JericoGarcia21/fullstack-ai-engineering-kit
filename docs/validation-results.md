@@ -1,5 +1,21 @@
 # Validation results
 
+## Skill consolidation to nine entry points
+
+Verified locally on Windows PowerShell, 2026-12-05. Sections below retain historical results for their original revisions.
+
+| Command | Actual result |
+| --- | --- |
+| `node scripts/tree.mjs --write` | Exit 0; regenerated the nine-skill layout |
+| `node scripts/validate.mjs` | Exit 0; 9 skills, 91 Markdown files, 0 errors |
+| `npm.cmd test` | Exit 0; 54 tests passed, 0 failed or skipped |
+| `npm.cmd run test:package` | Exit 0; npm pack, offline tarball installation, executable resolution, and init/status/check/preview/update in all 5 workspace modes passed |
+| `git diff --check` | Exit 0; no whitespace errors |
+
+Tests assert exactly nine canonical manifests, preservation of mode-specific resources, resolving Markdown links throughout installed skill folders, and retired-skill update removal/local-edit conflicts in all five workspace modes. The initial added migration fixtures failed in four native modes because current init does not install retired names; fixtures now explicitly recreate the historical native copies/links and tracked Codex link before exercising updates. The complete suite passed after that fixture correction.
+
+Adaptive effort is default instruction guidance; Lazy Genius is a reference preset rather than a native command. Existing installed duplicate copies were not changed. These results do not verify live host discovery, instruction-following quality, product security, or measured token/cost savings.
+
 ## Skill consolidation to 17 entry points
 
 Verified locally on Windows PowerShell, 2026-10-23. Earlier sections below are historical records from the revisions they describe.

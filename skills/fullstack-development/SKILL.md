@@ -1,6 +1,6 @@
 ---
 name: fullstack-development
-description: "Build an approved feature across UI, API, database, tests, and documentation in small reviewable increments."
+description: "Build approved interfaces, APIs, relational data, or end-to-end features using focused frontend, backend/data, and vertical-slice modes."
 license: MIT
 ---
 
@@ -12,6 +12,14 @@ Use for the task described above. Read relevant project instructions, existing a
 
 ## Workflow
 
+Select only the mode the task needs:
+
+- **Frontend:** interface design, visual hierarchy, responsive accessible components, UI states, and API integration. Read [frontend workflow](references/frontend/workflow.md); load its research and engineering guides only as needed.
+- **Backend / data:** API contracts, validation, authorization, persistence, transactions, and migrations. Read [backend/data workflow](references/backend/workflow.md) and select API, data, or end-to-end scope there.
+- **Vertical slice:** coordinate changed UI, server, data, tests, and documentation using the steps below. Load specialist references only for boundaries actually changed.
+
+A frontend-only task does not require backend changes; a small fix does not require new architecture or every review mode.
+
 1. Confirm scope, architecture decisions or recorded delegation, acceptance criteria, and relevant project commands. For a small fix, use a short proportional plan.
 2. Choose the smallest end-to-end feature slice. Identify schema, contract, permissions, UI states, and tests before changing code.
 3. Implement server validation and authorization, persistence invariants, and client feedback together. Use existing framework practices and add dependencies only for a demonstrated need.
@@ -20,7 +28,7 @@ Use for the task described above. Read relevant project instructions, existing a
 
 ## Decisions and verification
 
-Build a user-visible vertical slice with its authorization, persistence, failure behavior, and useful checks. Consult specialist skills only for the boundaries the slice actually changes.
+Build the selected scope with its relevant authorization, persistence, failure behavior, and useful checks. Use quality-assurance for focused review and testing, and security-engineering when risk warrants deeper assessment.
 
 Read [the decision guide](references/guide.md) when the task involves unfamiliar boundaries, significant implementation, or a detailed review. It contains failure cases, a worked scenario, completion checks, and primary references. For a small familiar change, apply only the relevant checks.
 

@@ -1,34 +1,31 @@
 # Skill catalog
 
-Native installation is described in [agent compatibility](agent-compatibility.md). Skills can also be read directly by any file-capable agent.
+Nine native skills cover the toolkit. Install instructions are in [agent compatibility](agent-compatibility.md). Load one entry point, select the relevant mode, and read only the references that task needs.
 
 | Skill | When to use |
 | --- | --- |
-| [adaptive-effort](../skills/adaptive-effort/SKILL.md) | Default guidance for scaling effort to complexity, risk, and uncertainty while reducing wasted usage; measured usage reporting only. |
-| [lazy-genius](../skills/lazy-genius/SKILL.md) | Optional developer persona for inventive solutions with minimal code and complexity. Invoke explicitly with `$lazy-genius`. |
-| [product-definition](../skills/product-definition/SKILL.md) | Discover product goals, users, workflows, constraints, and MVP scope, then turn the agreed scope into measurable requirements and acceptance criteria. |
-| [system-architecture](../skills/system-architecture/SKILL.md) | Choose and document a proportionate system architecture, stack, boundaries, and trade-offs before significant implementation. |
-| [frontend-development](../skills/frontend-development/SKILL.md) | Design and implement product interfaces with visual hierarchy, responsive accessible components, state handling, and API integration. |
-| [backend-data-engineering](../skills/backend-data-engineering/SKILL.md) | Design, implement, or review API and relational-data boundaries using API, data, or end-to-end modes. |
-| [fullstack-development](../skills/fullstack-development/SKILL.md) | Build an approved feature across UI, API, database, tests, and documentation in small reviewable increments. |
-| [security-engineering](../skills/security-engineering/SKILL.md) | Threat-model or assess authentication, authorization, data handling, browser security headers, dependencies, and API abuse when security review or risk warrants it. |
-| [code-audit](../skills/code-audit/SKILL.md) | Review code correctness, architecture, maintainability, security, dependencies, and test gaps; produce evidence-backed prioritized findings. |
-| [qa-testing](../skills/qa-testing/SKILL.md) | Plan and execute risk-based tests for user workflows, permissions, APIs, boundaries, regressions, and failure recovery. |
-| [diagnostics](../skills/diagnostics/SKILL.md) | Diagnose correctness failures or performance bottlenecks using reproducible evidence, profiling, bounded fixes, and comparable verification. |
-| [accessibility-review](../skills/accessibility-review/SKILL.md) | Review and remediate semantic HTML, keyboard behavior, focus, contrast, forms, and assistive technology support. |
-| [documentation](../skills/documentation/SKILL.md) | Write or update practical software documentation grounded in actual behavior, setup, architecture, and operating evidence. |
-| [release-operations](../skills/release-operations/SKILL.md) | Prepare deployment and recovery, assess an exact candidate, and execute live actions only under explicit authorization. |
-| [ai-engineering](../skills/ai-engineering/SKILL.md) | Design, implement, evaluate, or operate AI features using model APIs, document retrieval, tool-using agents, or trained models. |
-| [cinematic-product-video](../skills/cinematic-product-video/SKILL.md) | Plan, script, animate, edit, sound-design, preview, and render product ads, launches, demos, branded reels, motion graphics, and footage recuts using Remotion or HyperFrames; no other agent skill required. |
+| [product-planning](../skills/product-planning/SKILL.md) | Discovery, requirements, acceptance criteria, and architecture; use requirements or architecture mode, or both for a new product. |
+| [fullstack-development](../skills/fullstack-development/SKILL.md) | Approved implementation using frontend, backend/data, or vertical-slice mode. |
+| [quality-assurance](../skills/quality-assurance/SKILL.md) | Evidence-backed code audit, risk-based testing, or accessibility review; combine modes only when scope warrants it. |
+| [diagnostics](../skills/diagnostics/SKILL.md) | Reproduce and diagnose failures or performance bottlenecks, then verify bounded fixes. |
+| [security-engineering](../skills/security-engineering/SKILL.md) | Threat modeling, authorization, sensitive data, dependencies, browser security, and API abuse. |
+| [release-operations](../skills/release-operations/SKILL.md) | Deployment preparation, candidate assessment, and recovery; live actions still require authorization. |
+| [ai-engineering](../skills/ai-engineering/SKILL.md) | Model APIs, retrieval, agents, evaluation, or training; load only the relevant references. |
+| [documentation](../skills/documentation/SKILL.md) | Practical setup, architecture, API, and operating documentation grounded in actual behavior. |
+| [cinematic-product-video](../skills/cinematic-product-video/SKILL.md) | Product video planning, animation, editing, sound, preview, and rendering using Remotion or HyperFrames. |
 
-Each skill includes a local decision guide with primary references and task-specific verification. See the [source map](../references/skill-sources.md). For AI tasks, load only the relevant retrieval, agent, evaluation, or training reference.
+## Default guidance and optional preset
+
+[Adaptive effort](../references/adaptive-effort.md) is default instruction guidance, not a discoverable skill. [Lazy Genius](../references/presets/lazy-genius.md) is an optional style preset: ask the agent to read that file and apply it to the current task. It is not a native `$lazy-genius` or `/lazy-genius` command.
+
+Specialist workflows and source attribution remain local to their parent skill, so native folder copies retain their supporting material. See the [source map](../references/skill-sources.md) and [migration guide](updating.md#migrating-the-consolidated-skill-names).
 
 ## Common workflows
 
 | Outcome | Recommended sequence |
 | --- | --- |
-| Plan a new product | `product-definition` → `system-architecture` → approval |
-| Build a feature | `frontend-development` for interface work → `fullstack-development` → relevant frontend or backend/data specialist → `qa-testing` |
-| Investigate a problem | `diagnostics` → regression testing → optional `code-audit` |
-| Review a release | `code-audit` + `security-engineering` + `qa-testing` + `accessibility-review` → `release-operations` in assess mode |
-| Build an AI feature | `product-definition` + `system-architecture` + `ai-engineering` + `fullstack-development` + security and QA review |
+| Plan a product | product-planning: requirements → architecture → approval |
+| Build a feature | fullstack-development: changed boundaries → quality-assurance: relevant checks |
+| Investigate a problem | diagnostics → quality-assurance: regression testing or audit |
+| Review a release | quality-assurance: audit/testing/accessibility as relevant + security-engineering → release-operations: assess |
+| Build an AI feature | product-planning when needed → ai-engineering + fullstack-development → security and quality review |
